@@ -284,7 +284,7 @@ export default function CanvasEditor({ canvasId }: Props) {
       // await CanvasService.updateName(name);
     } catch (err) {
       console.error(err);
-      showError("Failed to update canvas name");
+      alert("Failed to update canvas name");
     }
   };
 
