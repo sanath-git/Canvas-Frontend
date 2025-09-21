@@ -1,0 +1,27 @@
+.navbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background: linear-gradient(90deg, #4e54c8, #8f94fb);
+  padding: 16px 32px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+}
+
+.navbar-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.navbar-link:hover {
+  background: rgba(255,255,255,0.15);
+}

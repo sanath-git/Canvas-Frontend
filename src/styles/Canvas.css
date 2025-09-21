@@ -1,0 +1,33 @@
+.canvas-editor {
+  display: flex;
+  height: 100vh;
+  background: #b0b0b0; /* grey background */
+  position: relative; /* allow absolute children like the right panel */
+}
+
+/* Left Sidebar */
+.canvas-sidebar {
+  width: 200px;
+  background: #e0e0e0;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Canvas Area */
+.canvas-stage-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  background: #b0b0b0; /* grey background around canvas */
+}
+
+/* Right Empty Space */
+.canvas-right-space {
+  width: 200px;
+  background: #d0d0d0;
+}
