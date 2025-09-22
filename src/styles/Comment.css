@@ -1,0 +1,6 @@
+.mention {
+    color: #1976d2;   /* Material-UI primary blue */
+    font-weight: 600;
+    cursor: pointer;  /* optional: show pointer */
+  }
+  
