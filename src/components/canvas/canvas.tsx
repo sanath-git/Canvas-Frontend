@@ -357,6 +357,7 @@ export default function CanvasEditor({ canvasId }: Props) {
                     shapeProps={txt}
                     isSelected={txt.id === selectedId}
                     onSelect={() => setSelectedId(txt.id)}
+                    onDeselect={() => setSelectedId(null)}
                     onChange={newAttrs => setTexts(prev => prev.map(t => t.id === txt.id ? newAttrs : t))}
                   />
                 );
@@ -390,7 +391,7 @@ export default function CanvasEditor({ canvasId }: Props) {
         </Stage>
       </div>
 
-      <CanvasRightPanel onSave={onSave} onExportPNG={onExportPNG} />
+      <CanvasRightPanel onSave={onSave} onExportPNG={onExportPNG} canvasId={id} />
     </div>
   );
 }

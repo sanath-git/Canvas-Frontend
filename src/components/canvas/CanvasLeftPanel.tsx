@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { CanvasImage, CanvasShape, CanvasText, ShapeType, LayerType } from "../../interfaces/canvasInterfaces";
-import "../../styles/CanvasLeftPanel.css";
+
 import TextFieldsIcon from "@mui/icons-material/TextFields";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -12,6 +12,12 @@ import HexagonIcon from "@mui/icons-material/Hexagon";
 import EditIcon from '@mui/icons-material/Edit';
 import UndoIcon from '@mui/icons-material/Undo';
 import RedoIcon from '@mui/icons-material/Redo';
+import CanvasService from "../../services/CanvasService";
+import { useParams } from "react-router-dom";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useNavigate } from "react-router-dom";
+
+import "../../styles/CanvasLeftPanel.css";
 
 type Props = {
   canvasName: string;
@@ -63,8 +69,9 @@ export default function CanvasLeftPanel({
   const [editingElementId, setEditingElementId] = useState<string | null>(null);
   const [elementInput, setElementInput] = useState("");
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
-
+  const { id } = useParams<{ id: string }>();
   const inputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (editingName && inputRef.current) {
@@ -76,15 +83,20 @@ export default function CanvasLeftPanel({
 
   useEffect(() => setNameInput(canvasName), [canvasName]);
 
-  const handleNameBlur = () => {
+  const handleNameBlur = async () => {
     setEditingName(false);
     const trimmed = nameInput.trim();
-    if (trimmed && trimmed !== canvasName) updateCanvasName(trimmed);
+    if (trimmed && trimmed !== canvasName) {
+      await CanvasService.update(id!, { name: trimmed });
+      updateCanvasName(trimmed)
+    }
     else setNameInput(canvasName);
   };
 
-  const handleNameKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") handleNameBlur();
+  const handleNameKeyPress = async (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleNameBlur()
+    };
   };
 
   const startEditingElement = (id: string, text?: string) => {
@@ -115,7 +127,7 @@ export default function CanvasLeftPanel({
   const handleDrop = (e: React.DragEvent, dropIndex: number) => {
     e.preventDefault();
     if (draggedIndex === null || draggedIndex === dropIndex) return;
-    
+
     const newOrder = Array.from(layers);
     const [removed] = newOrder.splice(draggedIndex, 1);
     newOrder.splice(dropIndex, 0, removed);
@@ -127,21 +139,28 @@ export default function CanvasLeftPanel({
   return (
     <div className="canvas-sidebar">
       <div className="sidebar-top">
-        {editingName ? (
-          <input
-            ref={inputRef}
-            type="text"
-            value={nameInput}
-            onChange={e => setNameInput(e.target.value)}
-            onBlur={handleNameBlur}
-            onKeyPress={handleNameKeyPress}
-            className="canvas-title-input"
-          />
-        ) : (
-          <h3 className="canvas-title-display" onClick={() => setEditingName(true)}>
-            {canvasName || "Untitled Canvas"}
-          </h3>
-        )}
+        <div className="header">
+            <ArrowBackIcon fontSize="medium" onClick={() => navigate("/canvases")}/>
+          {editingName ? (
+            <input
+              ref={inputRef}
+              type="text"
+              value={nameInput}
+              onChange={e => setNameInput(e.target.value)}
+              onBlur={handleNameBlur}
+              onKeyDown={handleNameKeyPress} // use onKeyDown instead of deprecated onKeyPress
+              className="canvas-title-input"
+              autoFocus
+            />
+          ) : (
+            <h3
+              className="canvas-title-display"
+              onClick={() => setEditingName(true)}
+            >
+              {canvasName || "Untitled Canvas"}
+            </h3>
+          )}
+        </div>
 
         <div className="top-icons">
           <button className="icon-button" onClick={addText} title="Add Text">
@@ -178,20 +197,20 @@ export default function CanvasLeftPanel({
             <DeleteIcon fontSize="large" />
           </button>
 
-          <button 
-            className="icon-button" 
-            onClick={undo} 
-            title="Undo" 
+          <button
+            className="icon-button"
+            onClick={undo}
+            title="Undo"
             disabled={!canUndo}
             style={{ opacity: canUndo ? 1 : 0.5 }}
           >
             <UndoIcon fontSize="large" />
           </button>
 
-          <button 
-            className="icon-button" 
-            onClick={redo} 
-            title="Redo" 
+          <button
+            className="icon-button"
+            onClick={redo}
+            title="Redo"
             disabled={!canRedo}
             style={{ opacity: canRedo ? 1 : 0.5 }}
           >
@@ -218,14 +237,14 @@ export default function CanvasLeftPanel({
         <h4>Layers</h4>
         <div className="layers-container">
           {layers.map((layer, index) => (
-            <div 
-              key={layer.id} 
+            <div
+              key={layer.id}
               className="layer-item"
               draggable
               onDragStart={(e) => handleDragStart(e, index)}
               onDragOver={handleDragOver}
               onDrop={(e) => handleDrop(e, index)}
-              style={{ 
+              style={{
                 opacity: draggedIndex === index ? 0.5 : 1,
                 cursor: 'grab',
                 zIndex: draggedIndex === index ? 1000 : 1,

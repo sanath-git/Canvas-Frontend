@@ -3,6 +3,7 @@
   height: 100vh;
   background: #b0b0b0; /* grey background */
   position: relative; /* allow absolute children like the right panel */
+  padding-right: 300px; /* Make space for the fixed right panel */
 }
 
 /* Left Sidebar */
