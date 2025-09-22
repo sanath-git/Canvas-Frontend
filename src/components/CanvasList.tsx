@@ -64,7 +64,7 @@ const CanvasList: React.FC = () => {
         <Box p={3}>
             {/* Header with title and create button */}
             <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
-                <Typography variant="h4">My Projects</Typography>
+                <Typography variant="h4">Current Projects</Typography>
                 <Button
                     variant="contained"
                     color="primary"

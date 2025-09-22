@@ -144,6 +144,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 200px;
 }
 
 .layer-item-actions {
@@ -157,4 +158,31 @@
   background: transparent;
   border: none;
   cursor: pointer;
+}
+
+
+.canvas-title-display {
+  font-size: 1.25rem; /* match input font */
+  font-weight: 600;
+  margin: 0; /* remove default h3 margin */
+  line-height: 1.5; /* adjust to input height */
+  cursor: pointer;
+}
+
+.canvas-title-input {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0; /* remove input padding mismatch */
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  line-height: 1.5;
+  height: auto; /* keeps it consistent */
+}
+
+.header {
+  display: flex;
+  gap: 10px;
+
 }

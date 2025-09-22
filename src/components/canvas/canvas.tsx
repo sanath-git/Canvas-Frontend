@@ -23,7 +23,7 @@ export default function CanvasEditor({ canvasId }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
   const [stagePos, setStagePos] = useState({ x: 0, y: 0 });
-  const [selectedColor, setSelectedColor] = useState("#ff0000");
+  const [selectedColor, setSelectedColor] = useState("#000000");
   const [canvasName, setCanvasName] = useState("Untitled");
   const [layers, setLayers] = useState<LayerType[]>([]);
   
@@ -284,7 +284,7 @@ export default function CanvasEditor({ canvasId }: Props) {
       // await CanvasService.updateName(name);
     } catch (err) {
       console.error(err);
-      showError("Failed to update canvas name");
+      alert("Failed to update canvas name");
     }
   };
 
@@ -357,6 +357,7 @@ export default function CanvasEditor({ canvasId }: Props) {
                     shapeProps={txt}
                     isSelected={txt.id === selectedId}
                     onSelect={() => setSelectedId(txt.id)}
+                    onDeselect={() => setSelectedId(null)}
                     onChange={newAttrs => setTexts(prev => prev.map(t => t.id === txt.id ? newAttrs : t))}
                   />
                 );
@@ -390,7 +391,7 @@ export default function CanvasEditor({ canvasId }: Props) {
         </Stage>
       </div>
 
-      <CanvasRightPanel onSave={onSave} onExportPNG={onExportPNG} />
+      <CanvasRightPanel onSave={onSave} onExportPNG={onExportPNG} canvasId={id} />
     </div>
   );
 }
